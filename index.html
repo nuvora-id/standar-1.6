@@ -109,6 +109,59 @@
       z-index: 2;
     }
 
+        /* ANIMASI SAMPUL */
+
+    @keyframes coverFrameIn {
+      from {
+        opacity: 0;
+        transform: scale(.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes coverItemIn {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cover-frame {
+      animation: coverFrameIn 1.3s ease both;
+    }
+
+    .cover-frame > * {
+      opacity: 0;
+      animation: coverItemIn 1s ease forwards;
+    }
+
+    .cover-frame > *:nth-child(1) {
+      animation-delay: .4s;
+    }
+
+    .cover-frame > *:nth-child(2) {
+      animation-delay: .8s;
+    }
+
+    .cover-frame > *:nth-child(3) {
+      animation-delay: 1.2s;
+    }
+
+    .cover-frame > *:nth-child(4) {
+      animation-delay: 1.6s;
+    }
+
+    .cover-frame > *:nth-child(5) {
+      animation-delay: 2s;
+    }
+
     .cover-small {
       color: var(--gold-light);
       font-size: 11px;
@@ -665,6 +718,13 @@
         opacity: 1;
         transform: none;
         transition: none;
+      }
+
+      .cover-frame,
+      .cover-frame > * {
+        opacity: 1;
+        transform: none;
+        animation: none;
       }
     }
     /* Memperjelas tulisan pada pembukaan isi undangan */
